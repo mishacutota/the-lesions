@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title></title>
+    <style>
+        :root{
+            --bg:#f7f7fb;
+            --card:#fff;
+            --accent:#2b7cff;
+            --muted:#666;
+            --radius:8px;
+            --shadow:0 2px 8px rgba(20,20,40,0.06);
+            --pad:16px;
+            --gap:12px;
+            font-family:Inter, Roboto, Arial, sans-serif;
+        }
+
+        /* Reset / layout */
+        *{box-sizing:border-box}
+        body{
+            margin:20px;
+            background:var(--bg);
+            color:#111;
+            font-size:16px;
+            -webkit-font-smoothing:antialiased;
+        }
+        .container{max-width:760px;margin:0 auto}
+
+        h1{font-size:20px;margin:0 0 12px}
+
+        /* Card / details */
+        details{
+            background:var(--card);
+            border-radius:var(--radius);
+            box-shadow:var(--shadow);
+            margin:12px 0;
+            overflow:hidden;
+            border:1px solid rgba(0,0,0,0.04);
+        }
+        summary{
+            cursor:pointer;
+            list-style:none;
+            padding:var(--pad);
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:var(--gap);
+            user-select:none;
+        }
+        summary::-webkit-details-marker{display:none}
+        summary:focus-visible{outline:2px solid rgba(43,124,255,0.18); outline-offset:2px; border-radius:6px}
+
+        .meta{
+            display:flex;
+            gap:var(--gap);
+            align-items:center;
+        }
+        .titles{line-height:1}
+        .chapter-title{font-weight:600}
+        .chapter-desc{color:var(--muted);font-size:13px;margin-top:4px}
+
+        .chev{
+            width:36px;height:36px;display:grid;place-items:center;border-radius:8px;
+            transition:transform .18s ease, background .12s;
+            color:var(--accent);
+        }
+        details[open] .chev{ transform:rotate(90deg); background:rgba(43,124,255,0.06); }
+
+        .panel{
+            padding:12px 16px 18px;
+            border-top:1px solid rgba(0,0,0,0.04);
+            background:linear-gradient(180deg, rgba(0,0,0,0.01), transparent);
+        }
+
+        .links{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;list-style:none}
+        .links a{
+            display:inline-block;padding:10px 12px;border-radius:8px;text-decoration:none;
+            background:#f5f8ff;color:var(--accent);font-weight:600;transition:background .12s;
+        }
+        .links a:hover{background:#e8f0ff}
+
+        @media (max-width:420px){
+            .meta{flex-direction:column;align-items:flex-start;gap:6px}
+        }
+        @media (prefers-reduced-motion:reduce){
+            .chev, .chev *{transition:none}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Уроки</h1>
+
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">Математика</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <!-- simple SVG chevron for consistent rotation -->
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-1">
+                <ul class="links">
+                    <li><a href="https://us05web.zoom.us/j/7733495200?pwd=rSEIf6g4UqBKXIy2Zs4JnJQ6u0Wl7A.1&omn=89405121663" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">укр.мова</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-2">
+                <ul class="links">
+                    <li><a href="https://us04web.zoom.us/j/4436599915?pwd=VTJCYVp0MEgwS0FLRzlMM1BHd05OZz09" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">англійська мова</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://meet.google.com/mgx-rnop-scd" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">укр.літ</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://meet.google.com/exg-aqow-nmz" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">француська мова</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://meet.google.com/mgi-ycma-vvv" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">інформатика</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://us05web.zoom.us/j/7095006567?pwd=gkOrFqlpTfOR5ihSpuTMqyMbjFulIS.1" target="_blank" rel="noopener noreferrer">доєднатися до Влада</a></li>
+                    <li><a href="https://us05web.zoom.us/j/2733694956?pwd=UDIyK2dwQm4vUVhnWmVNRnI0YmNVUT09&omn=86819199348" target="_blank" rel="noopener noreferrer">доєднатися до Наталію</a></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">історія</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://us04web.zoom.us/j/5918044599?pwd=ipm4coUXlODqrInjBthbUD0Ty08LbN.1#success" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">зарубіжна література</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://us04web.zoom.us/j/7125345668" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+        <details>
+            <summary>
+                <div class="meta">
+                    <div class="titles">
+                        <div class="chapter-title">технології</div>
+                        <div class="chapter-desc"></div>
+                    </div>
+                </div>
+                <div class="chev" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
+            </summary>
+            <div class="panel" id="panel-3">
+                <ul class="links">
+                    <li><a href="https://meet.google.com/jpt-nrtg-ida" target="_blank" rel="noopener noreferrer">доєднатися</a></li>
+                </ul>
+            </div>
+        </details>
+    </div>
+</body>
+</html>
